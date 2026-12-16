@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-083419-7DC8-GKWTilingSecondTerm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "22759809064944aaca1e0c56c818186497c2ee1f96d2c218fd51884fd04a335a",
+      "source": {
+        "revision": "0ab0e6462dbc568fb31f31ba90e0b66a156bb67b",
+        "path": "README.md",
+        "sha256": "b2072c07b6f91625844e4e1b5978b712ff5288999885473bcc5560ca414e16e6",
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 18, Problem 8.1",
+        "prior_credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed integer $r\\ge2$, does $\\log f_r(d)/n-(r/2^{r-1})\\log d$ converge to a finite real constant as $d\\to\\infty$?",
+          "title": "Second order constants for tilings by fixed dimensional subcubes",
+          "value": "A limit for each fixed dimension gives a correction of order the number of vertices."
+        },
+        "zh": {
+          "statement": "对每个固定整数 $r\\ge2$，当 $d\\to\\infty$ 时，$\\log f_r(d)/n-(r/2^{r-1})\\log d$ 是否收敛到有限实常数？",
+          "title": "固定维子立方体铺砌的二阶常数",
+          "value": "每个固定维数都有极限，给出了与顶点数同阶的修正项。"
+        }
+      }
+    }
+  }
 }
