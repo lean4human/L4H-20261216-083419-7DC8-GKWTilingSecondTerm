@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Problem 8.1 . Determine whether, for each fixed r\\geq 2 , there exists a constant c_{r} such that \\log f_{r}(d)=\\frac{r}{2^{r-1}}n\\log d+c_{r}n+o(n).",
+      "id": "subcube-19",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r → ∃ c : ℝ, Tendsto (fun d : ℕ =>\n    Real.log (gkwF 2 d {r}) / gkwN d - (r : ℝ) / 2^(r-1) * Real.log d)\n    atTop (𝓝 c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0ab0e6462dbc568fb31f31ba90e0b66a156bb67b",
+  "reading": {
+    "en": {
+      "contribution": "Second order constants for tilings by fixed dimensional subcubes",
+      "credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4.",
+      "motivation": "A limit for each fixed dimension gives a correction of order the number of vertices.",
+      "statement": "For every fixed integer $r\\ge2$, does $\\log f_r(d)/n-(r/2^{r-1})\\log d$ converge to a finite real constant as $d\\to\\infty$?",
+      "title": "Second order constants for tilings by fixed dimensional subcubes"
+    },
+    "zh": {
+      "contribution": "固定维子立方体铺砌的二阶常数",
+      "credit": "Guo、Kuang 和 Wang 在第八节提出问题。Zixuan He 在定理 2 给出常数。Jinghua Deng 在定理 1.4 证明了带定量误差的展开式。",
+      "motivation": "每个固定维数都有极限，给出了与顶点数同阶的修正项。",
+      "statement": "对每个固定整数 $r\\ge2$，当 $d\\to\\infty$ 时，$\\log f_r(d)/n-(r/2^{r-1})\\log d$ 是否收敛到有限实常数？",
+      "title": "固定维子立方体铺砌的二阶常数"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083419-7DC8-GKWTilingSecondTerm",
+  "review_scope": {
+    "boundary_cases": "The tile dimension is fixed before the limit.",
+    "correspondence": {
+      "conclusion": "For every fixed integer $r\\ge2$, does $\\log f_r(d)/n-(r/2^{r-1})\\log d$ converge to a finite real constant as $d\\to\\infty$?",
+      "correspondence": "After division by the parity class size the remainder is a null sequence. The constant may depend on the fixed tile dimension.",
+      "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "reviewer": "site-review-1FGtoEi76zscLHHbn-wEpC0vHxnlKUcarDXCwhzfugg",
+      "scope": "p. 18, Problem 8.1",
+      "source_statement": "Problem 8.1 . Determine whether, for each fixed r\\geq 2 , there exists a constant c_{r} such that \\log f_{r}(d)=\\frac{r}{2^{r-1}}n\\log d+c_{r}n+o(n)."
+    },
+    "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+    "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+    "nonvacuity": "Coordinate tilings exist once the ambient dimension reaches the tile dimension.",
+    "preparer": "site-publication-0ab0e6462dbc568fb31f31ba90e0b66a156bb67b",
+    "reviewer": "site-review-1FGtoEi76zscLHHbn-wEpC0vHxnlKUcarDXCwhzfugg",
+    "source_sha256": "b2072c07b6f91625844e4e1b5978b712ff5288999885473bcc5560ca414e16e6",
+    "target_digest": "22759809064944aaca1e0c56c818186497c2ee1f96d2c218fd51884fd04a335a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manting Guo",
+      "Peiru Kuang",
+      "Yan Wang"
+    ],
+    "locator": "p. 18, Problem 8.1",
+    "path": "README.md",
+    "prior_credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4.",
+    "revision": "0ab0e6462dbc568fb31f31ba90e0b66a156bb67b",
+    "sha256": "b2072c07b6f91625844e4e1b5978b712ff5288999885473bcc5560ca414e16e6"
+  },
+  "source_digest": "b2072c07b6f91625844e4e1b5978b712ff5288999885473bcc5560ca414e16e6",
+  "sources": {
+    "README.md": {
+      "sha256": "b2072c07b6f91625844e4e1b5978b712ff5288999885473bcc5560ca414e16e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped Classical\n\nabbrev GKWPoint (q d : ℕ) := Fin d → Fin q\n\ndef gkwCube {q d : ℕ} (B : Set (GKWPoint q d)) (r : ℕ) : Prop :=\n  ∃ (S : Finset (Fin d)) (a : GKWPoint q d),\n    S.card = r ∧ B = {x | ∀ i, i ∉ S → x i = a i}\n\ndef gkwPartitions (q d : ℕ) (D : Set ℕ) (A : Set (GKWPoint q d)) :=\n  {P : Set (Set (GKWPoint q d)) |\n    (∀ B ∈ P, ∃ r ∈ D, gkwCube B r) ∧\n    P.Pairwise Disjoint ∧ ⋃₀ P = A}\n\nnoncomputable def gkwF (q d : ℕ) (D : Set ℕ) : ℝ :=\n  (gkwPartitions q d D Set.univ).ncard\n\nnoncomputable def gkwN (d : ℕ) : ℝ := (2 : ℝ)^(d-1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r → ∃ c : ℝ, Tendsto (fun d : ℕ =>\n    Real.log (gkwF 2 d {r}) / gkwN d - (r : ℝ) / 2^(r-1) * Real.log d)\n    atTop (𝓝 c)\n",
+    "state": "preparing",
+    "target_digest": "22759809064944aaca1e0c56c818186497c2ee1f96d2c218fd51884fd04a335a"
+  },
+  "target_id": "proposition"
+}
