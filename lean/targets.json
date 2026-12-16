@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "22759809064944aaca1e0c56c818186497c2ee1f96d2c218fd51884fd04a335a",
-      "source": {
-        "revision": "0ab0e6462dbc568fb31f31ba90e0b66a156bb67b",
-        "path": "README.md",
-        "sha256": "b2072c07b6f91625844e4e1b5978b712ff5288999885473bcc5560ca414e16e6",
-        "authors": [
-          "Manting Guo",
-          "Peiru Kuang",
-          "Yan Wang"
-        ],
-        "locator": "p. 18, Problem 8.1",
-        "prior_credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4."
-      },
       "reading": {
         "en": {
           "statement": "For every fixed integer $r\\ge2$, does $\\log f_r(d)/n-(r/2^{r-1})\\log d$ converge to a finite real constant as $d\\to\\infty$?",
@@ -37,7 +23,45 @@
           "title": "固定维子立方体铺砌的二阶常数",
           "value": "每个固定维数都有极限，给出了与顶点数同阶的修正项。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The tile dimension is fixed before the limit.",
+        "correspondence": {
+          "conclusion": "For every fixed integer $r\\ge2$, does $\\log f_r(d)/n-(r/2^{r-1})\\log d$ converge to a finite real constant as $d\\to\\infty$?",
+          "correspondence": "After division by the parity class size the remainder is a null sequence. The constant may depend on the fixed tile dimension.",
+          "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "reviewer": "site-review-1FGtoEi76zscLHHbn-wEpC0vHxnlKUcarDXCwhzfugg",
+          "scope": "p. 18, Problem 8.1",
+          "source_statement": "Problem 8.1 . Determine whether, for each fixed r\\geq 2 , there exists a constant c_{r} such that \\log f_{r}(d)=\\frac{r}{2^{r-1}}n\\log d+c_{r}n+o(n)."
+        },
+        "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+        "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+        "evidence": {
+          "audit_sha256": "7d753d624533c48b5a34c81801bf1fe00d40053b20609bb648df259fe95f6b1c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1324726528e2345671b792a8aa539d93628d5368038d014afa724fac01936ec1"
+        },
+        "nonvacuity": "Coordinate tilings exist once the ambient dimension reaches the tile dimension.",
+        "preparer": "site-publication-0ab0e6462dbc568fb31f31ba90e0b66a156bb67b",
+        "reviewer": "site-review-1FGtoEi76zscLHHbn-wEpC0vHxnlKUcarDXCwhzfugg",
+        "source_sha256": "b2072c07b6f91625844e4e1b5978b712ff5288999885473bcc5560ca414e16e6",
+        "target_digest": "22759809064944aaca1e0c56c818186497c2ee1f96d2c218fd51884fd04a335a"
+      },
+      "source": {
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 18, Problem 8.1",
+        "path": "README.md",
+        "prior_credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4.",
+        "revision": "0ab0e6462dbc568fb31f31ba90e0b66a156bb67b",
+        "sha256": "b2072c07b6f91625844e4e1b5978b712ff5288999885473bcc5560ca414e16e6"
+      },
+      "state": "ready",
+      "target_digest": "22759809064944aaca1e0c56c818186497c2ee1f96d2c218fd51884fd04a335a"
     }
   }
 }
